@@ -16,7 +16,7 @@ const SetupView: React.FC = () => {
   }, []);
 
   const addPlayer = () => {
-    if (newPlayerName.trim() && players.length < 10) {
+    if (newPlayerName.trim() && players.length < 20) {
       const newPlayer: Player = {
         id: uuidv4(),
         name: newPlayerName.trim(),
@@ -46,7 +46,7 @@ const SetupView: React.FC = () => {
         <section className="space-y-6">
           <div className="flex items-center gap-2 mb-4">
             <Users className="text-cyan-400" />
-            <h2 className="text-2xl font-bold">Players ({players.length}/10)</h2>
+            <h2 className="text-2xl font-bold">Players ({players.length}/20)</h2>
           </div>
 
           <div className="flex gap-2">
@@ -60,7 +60,7 @@ const SetupView: React.FC = () => {
             />
             <button
               onClick={addPlayer}
-              disabled={players.length >= 10 || !newPlayerName.trim()}
+              disabled={players.length >= 20 || !newPlayerName.trim()}
               className="bg-violet-600 hover:bg-violet-500 disabled:bg-slate-700 text-white p-3 rounded-xl transition-colors"
             >
               <Plus />
