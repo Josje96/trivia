@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 
+# Lockfile is intentionally not committed: it's generated per-platform and a
+# Windows-generated lock omits Linux-only optional deps, breaking `npm ci` on
+# Cloudflare's Linux builders. Letting CF run `npm install` resolves natively.
+package-lock.json
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
