@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useGame } from '../context/GameContext';
 import { useTrivia } from '../hooks/useTrivia';
-import { ArrowLeft, RefreshCcw, CheckCircle2, XCircle, Award, Beer } from 'lucide-react';
+import { ArrowLeft, RefreshCcw, CheckCircle2, XCircle, Award } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const GameView: React.FC = () => {
@@ -89,17 +89,6 @@ const GameView: React.FC = () => {
           <div className="bg-slate-800 text-slate-400 px-4 py-1 rounded-full font-bold text-xs uppercase">
             Goal: {settings.pointLimit} pts
           </div>
-          {settings.familyMode && (
-            <div className="bg-cyan-900/60 text-cyan-400 px-4 py-1 rounded-full font-black text-xs uppercase tracking-widest border border-cyan-500/20">
-              Family
-            </div>
-          )}
-          {settings.drinkingMode && (
-            <div className="bg-amber-900/60 text-amber-400 px-4 py-1 rounded-full font-black text-xs uppercase tracking-widest border border-amber-500/20 flex items-center gap-1">
-              <Beer size={12} />
-              Drinking
-            </div>
-          )}
           <div className="bg-violet-900/60 text-violet-400 px-4 py-1 rounded-full font-black text-xs uppercase tracking-widest border border-violet-500/20">
             {currentQuestion?.difficulty}
           </div>
@@ -193,12 +182,6 @@ const GameView: React.FC = () => {
                       <CheckCircle2 size={32} />
                       Correct! +1
                     </div>
-                    {settings.drinkingMode && (
-                      <div className="flex items-center gap-1 text-amber-400 font-bold text-sm">
-                        <Beer size={16} />
-                        {activePlayer.name} gives a drink!
-                      </div>
-                    )}
                   </div>
                 ) : (
                   <div className="flex flex-col">
@@ -207,12 +190,6 @@ const GameView: React.FC = () => {
                       Wrong!
                     </div>
                     <div className="text-slate-500 text-sm mt-1">Answer: <b className="text-cyan-400/80">{currentQuestion.correct_answer}</b></div>
-                    {settings.drinkingMode && (
-                      <div className="flex items-center gap-1 text-amber-400 font-bold text-sm mt-1">
-                        <Beer size={16} />
-                        {activePlayer.name} drinks!
-                      </div>
-                    )}
                   </div>
                 )}
               </div>

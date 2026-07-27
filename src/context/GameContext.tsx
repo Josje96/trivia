@@ -23,8 +23,6 @@ interface GameSettings {
   difficulty: GameDifficulty;
   mode: GameMode;
   categoryId: number | null;
-  familyMode: boolean;
-  drinkingMode: boolean;
 }
 
 interface GameContextType {
@@ -43,8 +41,6 @@ const defaultSettings: GameSettings = {
   difficulty: 'any',
   mode: 'Classic',
   categoryId: null,
-  familyMode: false,
-  drinkingMode: false,
 };
 
 const GameContext = createContext<GameContextType | undefined>(undefined);

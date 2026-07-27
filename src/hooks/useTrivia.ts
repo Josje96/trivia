@@ -2,6 +2,42 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { useGame } from '../context/GameContext';
 import he from 'he';
 
+// Relative weights for the "Any Category" mix. Categories omitted here default
+// to a weight of 1. Anime & Video Games are down-weighted; Animals, Science, and
+// pop-culture topics (Film/Music/TV/Celebrities) are boosted. When the player
+// hasn't picked a specific category, one is chosen per 10-question round using
+// these weights (OpenTDB has no native way to weight or exclude categories).
+const CATEGORY_WEIGHTS: Record<number, number> = {
+  11: 1.8, // Entertainment: Film
+  12: 1.8, // Entertainment: Music
+  14: 1.8, // Entertainment: Television
+  15: 0.35, // Entertainment: Video Games (down)
+  17: 1.9, // Science & Nature
+  18: 1.5, // Science: Computers
+  19: 1.2, // Science: Mathematics
+  26: 1.6, // Entertainment: Celebrities
+  27: 1.9, // Animals
+  30: 1.3, // Science: Gadgets
+  31: 0.35, // Entertainment: Japanese Anime & Manga (down)
+};
+
+// Full list of OpenTDB category IDs used for weighted "Any Category" selection.
+const ALL_CATEGORY_IDS = [
+  9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+  23, 24, 25, 26, 27, 28, 29, 30, 31, 32,
+];
+
+// Pick a weighted-random category id from the full pool.
+function pickWeightedCategory(): number {
+  const total = ALL_CATEGORY_IDS.reduce((sum, id) => sum + (CATEGORY_WEIGHTS[id] ?? 1), 0);
+  let roll = Math.random() * total;
+  for (const id of ALL_CATEGORY_IDS) {
+    roll -= CATEGORY_WEIGHTS[id] ?? 1;
+    if (roll <= 0) return id;
+  }
+  return ALL_CATEGORY_IDS[ALL_CATEGORY_IDS.length - 1];
+}
+
 export interface Question {
   category: string;
   type: 'multiple' | 'boolean';
@@ -42,7 +78,7 @@ export function useTrivia() {
     return null;
   }, []);
 
-  const fetchQuestions = useCallback(async (retryWithNewToken = true, rateLimitRetries = 3) => {
+  const fetchQuestions = useCallback(async (retryWithNewToken = true, rateLimitRetries = 3, noResultsRetries = 4) => {
     setLoading(true);
     setError(null);
     try {
@@ -56,9 +92,11 @@ export function useTrivia() {
       if (settings.difficulty !== 'any') {
         url += `&difficulty=${settings.difficulty}`;
       }
-      if (settings.categoryId !== null) {
-        url += `&category=${settings.categoryId}`;
-      }
+      // A specific category overrides the weighted mix; otherwise pick a
+      // weighted-random category so the overall distribution favors
+      // animals/science/pop-culture over anime/video games.
+      const categoryId = settings.categoryId !== null ? settings.categoryId : pickWeightedCategory();
+      url += `&category=${categoryId}`;
       if (currentToken) {
         url += `&token=${currentToken}`;
       }
@@ -94,6 +132,11 @@ export function useTrivia() {
           return fetchQuestions(retryWithNewToken, rateLimitRetries - 1);
         }
         setError('Rate Limit: API is still busy. Please wait a moment and click Retry.');
+      } else if (data.response_code === 1 && settings.categoryId === null && noResultsRetries > 0) {
+        // A weighted category came up short for this difficulty — re-roll a
+        // different category rather than surfacing an error to the player.
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        return fetchQuestions(retryWithNewToken, rateLimitRetries, noResultsRetries - 1);
       } else {
         switch (data.response_code) {
           case 1: setError('No Results: Not enough questions for these settings.'); break;

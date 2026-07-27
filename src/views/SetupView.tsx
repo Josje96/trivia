@@ -1,9 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useGame, type Player, type TriviaCategory } from '../context/GameContext';
 import { v4 as uuidv4 } from 'uuid';
-import { Plus, Users, Play, Settings, Baby, Beer } from 'lucide-react';
-
-const FAMILY_CATEGORY_IDS = [9, 10, 11, 13, 14, 17, 22, 27, 32];
+import { Plus, Users, Play, Settings } from 'lucide-react';
 
 const SetupView: React.FC = () => {
   const { players, setPlayers, settings, setSettings, setGameStarted } = useGame();
@@ -34,26 +32,6 @@ const SetupView: React.FC = () => {
     if (players.length >= 1) setGameStarted(true);
   };
 
-  const enableFamilyMode = () => {
-    setSettings({ ...settings, familyMode: true, drinkingMode: false, difficulty: 'easy', categoryId: null });
-  };
-
-  const disableFamilyMode = () => {
-    setSettings({ ...settings, familyMode: false });
-  };
-
-  const enableDrinkingMode = () => {
-    setSettings({ ...settings, drinkingMode: true, familyMode: false });
-  };
-
-  const disableDrinkingMode = () => {
-    setSettings({ ...settings, drinkingMode: false });
-  };
-
-  const visibleCategories = settings.familyMode
-    ? categories.filter(c => FAMILY_CATEGORY_IDS.includes(c.id))
-    : categories;
-
   return (
     <div className="p-8 text-violet-50">
       <header className="text-center mb-10">
@@ -62,30 +40,6 @@ const SetupView: React.FC = () => {
         </h1>
         <p className="text-violet-400/60 font-medium">Trivia Night, anywhere.</p>
       </header>
-
-      {/* Mode Banners */}
-      {settings.familyMode && (
-        <div className="mb-6 flex items-center justify-between bg-cyan-900/40 border border-cyan-500/30 rounded-2xl px-5 py-3">
-          <div className="flex items-center gap-2 text-cyan-300 font-bold">
-            <Baby size={20} />
-            Family Mode active — easy questions, kid-friendly topics
-          </div>
-          <button onClick={disableFamilyMode} className="text-cyan-500/60 hover:text-cyan-300 text-sm font-bold transition-colors">
-            Turn off
-          </button>
-        </div>
-      )}
-      {settings.drinkingMode && (
-        <div className="mb-6 flex items-center justify-between bg-amber-900/40 border border-amber-500/30 rounded-2xl px-5 py-3">
-          <div className="flex items-center gap-2 text-amber-300 font-bold">
-            <Beer size={20} />
-            Drinking Mode active — wrong = drink, right = give a drink
-          </div>
-          <button onClick={disableDrinkingMode} className="text-amber-500/60 hover:text-amber-300 text-sm font-bold transition-colors">
-            Turn off
-          </button>
-        </div>
-      )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
         {/* Left Column: Player Setup */}
@@ -141,32 +95,6 @@ const SetupView: React.FC = () => {
             <h2 className="text-2xl font-bold">Settings</h2>
           </div>
 
-          {/* Mode Toggles */}
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              onClick={settings.familyMode ? disableFamilyMode : enableFamilyMode}
-              className={`flex items-center justify-center gap-2 font-bold py-3 rounded-xl transition-colors ${
-                settings.familyMode
-                  ? 'bg-cyan-700 text-white'
-                  : 'bg-slate-800/50 text-slate-400 hover:bg-slate-700'
-              }`}
-            >
-              <Baby size={18} />
-              Family
-            </button>
-            <button
-              onClick={settings.drinkingMode ? disableDrinkingMode : enableDrinkingMode}
-              className={`flex items-center justify-center gap-2 font-bold py-3 rounded-xl transition-colors ${
-                settings.drinkingMode
-                  ? 'bg-amber-600 text-white'
-                  : 'bg-slate-800/50 text-slate-400 hover:bg-slate-700'
-              }`}
-            >
-              <Beer size={18} />
-              Drinking
-            </button>
-          </div>
-
           {/* Point Limit */}
           <div>
             <label className="block text-xs font-black text-violet-400/50 mb-2 uppercase tracking-widest">Point Limit</label>
@@ -188,8 +116,7 @@ const SetupView: React.FC = () => {
               {(['any', 'easy', 'medium', 'hard'] as const).map((diff) => (
                 <button
                   key={diff}
-                  onClick={() => !settings.familyMode && setSettings({ ...settings, difficulty: diff })}
-                  disabled={settings.familyMode && diff !== 'easy'}
+                  onClick={() => setSettings({ ...settings, difficulty: diff })}
                   className={`px-4 py-2 rounded-lg font-bold capitalize transition-all ${
                     settings.difficulty === diff
                       ? 'bg-violet-600 text-white'
@@ -211,7 +138,7 @@ const SetupView: React.FC = () => {
               className="w-full px-4 py-3 rounded-xl bg-slate-800/50 border-2 border-slate-700 outline-none focus:border-violet-500 transition-all text-violet-50"
             >
               <option value="" className="bg-slate-900">Any Category</option>
-              {visibleCategories.map(cat => (
+              {categories.map(cat => (
                 <option key={cat.id} value={cat.id} className="bg-slate-900">{cat.name}</option>
               ))}
             </select>
