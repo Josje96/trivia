@@ -155,7 +155,28 @@ const SetupView: React.FC = () => {
         Start Game
       </button>
 
-      <div className="mt-8 text-center">
+      <div className="mt-8 text-center space-y-4">
+        <p className="text-slate-400 text-sm">
+          Questions come from{' '}
+          <a
+            href="https://opentdb.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold text-cyan-400 hover:text-cyan-300 underline transition-colors"
+          >
+            Open Trivia Database
+          </a>
+          , used under{' '}
+          <a
+            href="https://creativecommons.org/licenses/by-sa/4.0/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-slate-200 transition-colors"
+          >
+            CC BY-SA 4.0
+          </a>
+          . Thanks to everyone who contributes!
+        </p>
         <a
           href="https://buymeacoffee.com/joejewe"
           target="_blank"
