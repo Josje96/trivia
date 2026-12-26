@@ -33,9 +33,9 @@ const SetupView: React.FC = () => {
   };
 
   return (
-    <div className="p-8 text-violet-50">
+    <div className="p-5 sm:p-8 text-violet-50">
       <header className="text-center mb-10">
-        <h1 className="text-5xl font-black text-violet-400 mb-2">
+        <h1 className="text-3xl sm:text-5xl font-black text-violet-400 mb-2">
           Trivia@Shindig
         </h1>
         <p className="text-violet-400/60 font-medium">Trivia Night, anywhere.</p>
@@ -56,10 +56,11 @@ const SetupView: React.FC = () => {
               onChange={(e) => setNewPlayerName(e.target.value)}
               onKeyPress={(e) => e.key === 'Enter' && addPlayer()}
               placeholder="Enter team/player name..."
-              className="flex-1 px-4 py-3 rounded-xl bg-slate-800/50 border-2 border-slate-700 focus:border-violet-500 outline-none transition-all placeholder:text-slate-500 text-violet-50"
+              className="flex-1 min-w-0 px-4 py-3 rounded-xl bg-slate-800/50 border-2 border-slate-700 focus:border-violet-500 outline-none transition-all placeholder:text-slate-500 text-violet-50"
             />
             <button
               onClick={addPlayer}
+              aria-label="Add player"
               disabled={players.length >= 20 || !newPlayerName.trim()}
               className="bg-violet-600 hover:bg-violet-500 disabled:bg-slate-700 text-white p-3 rounded-xl transition-colors"
             >
@@ -73,10 +74,10 @@ const SetupView: React.FC = () => {
                 key={player.id}
                 className="flex items-center justify-between p-4 bg-slate-800/40 rounded-xl border border-violet-500/20"
               >
-                <span className="font-bold text-violet-100">{player.name}</span>
+                <span className="font-bold text-violet-100 min-w-0 break-words mr-4">{player.name}</span>
                 <button
                   onClick={() => setPlayers(players.filter(p => p.id !== player.id))}
-                  className="text-pink-400 hover:text-pink-300 transition-colors text-sm font-bold"
+                  className="text-pink-400 hover:text-pink-300 transition-colors text-sm font-bold p-3 -m-3 shrink-0"
                 >
                   Remove
                 </button>

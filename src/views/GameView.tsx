@@ -50,7 +50,7 @@ const GameView: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="p-12 text-center h-[600px] flex flex-col items-center justify-center text-violet-400">
+      <div className="p-12 text-center min-h-[60vh] flex flex-col items-center justify-center text-violet-400">
         <RefreshCcw className="animate-spin mb-4" size={48} />
         <h2 className="text-2xl font-bold">Diving for Questions...</h2>
       </div>
@@ -75,12 +75,12 @@ const GameView: React.FC = () => {
   }
 
   return (
-    <div className="p-6 md:p-10 text-violet-50">
+    <div className="p-4 sm:p-6 md:p-10 text-violet-50">
       {/* Top Bar */}
-      <div className="flex justify-between items-center mb-8">
+      <div className="flex justify-between items-center mb-4 sm:mb-8">
         <button
           onClick={resetGame}
-          className="flex items-center gap-2 text-slate-500 hover:text-violet-400 transition-colors font-bold"
+          className="flex items-center gap-2 text-slate-500 hover:text-violet-400 transition-colors font-bold py-3 pr-3"
         >
           <ArrowLeft size={20} />
           Exit
@@ -96,7 +96,7 @@ const GameView: React.FC = () => {
       </div>
 
       {/* Players Scoreboard */}
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-10">
+      <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-5 sm:mb-10">
         {players.map(player => (
           <div
             key={player.id}
@@ -123,22 +123,22 @@ const GameView: React.FC = () => {
       </div>
 
       {/* Question Card */}
-      <div className="bg-slate-900/60 rounded-3xl p-8 border border-violet-500/10 relative overflow-hidden min-h-[420px] flex flex-col">
-        <div className="mb-8">
+      <div className="bg-slate-900/60 rounded-3xl p-5 sm:p-8 border border-violet-500/10 relative overflow-hidden min-h-[420px] flex flex-col">
+        <div className="mb-5 sm:mb-8">
           <span className="text-sm font-black text-cyan-400/60 uppercase tracking-widest mb-2 block">
             Question for {activePlayer.name}
           </span>
-          <h2 className="text-2xl md:text-3xl font-bold text-violet-50 leading-tight">
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-violet-50 leading-tight">
             {currentQuestion?.question}
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-4 mt-auto">
           {currentQuestion?.all_answers.map((answer, index) => {
             const isSelected = selectedAnswer === answer;
             const isCorrectAnswer = answer === currentQuestion.correct_answer;
 
-            let btnClass = "p-5 rounded-2xl border-2 font-bold text-left transition-all text-lg flex items-center justify-between ";
+            let btnClass = "p-3 sm:p-5 rounded-2xl border-2 font-bold text-left transition-all sm:text-lg flex items-center justify-between ";
 
             if (!showResult) {
               btnClass += "border-slate-700 bg-slate-800/40 hover:border-violet-500 hover:bg-violet-900/30 text-violet-100 active:scale-95";
